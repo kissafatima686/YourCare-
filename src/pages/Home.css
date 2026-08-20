@@ -1,0 +1,382 @@
+/* src/pages/Home.css */
+
+/* 1. Value Strip Component */
+.value-strip {
+ background:
+    radial-gradient(
+        circle at 20% 20%,
+        rgba(170, 176, 162, 0.35),
+        transparent 35%
+    ),
+    linear-gradient(
+        135deg,
+        #1F1F1F 0%,
+        #2F2F2F 35%,
+        #596055 70%,
+        #AAB0A2 100%
+    );
+  color: #ffffff;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.value-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.value-icon {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+}
+
+.value-text {
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 767px) {
+  .value-strip {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Center the stack items on the screen */
+    gap: 1.25rem;
+    padding: 1.5rem 1.5rem;
+  }
+
+  .value-item {
+    font-size: 0.85rem;
+    width: 210px; /* Constrains width so left-aligned items form a straight vertical line */
+    justify-content: flex-start; /* Left-align elements inside the constrained width block */
+    margin: 0 auto; /* Centers the constrained block on the screen */
+    padding-left: 0.75rem; /* Inner padding for visual balance */
+  }
+}
+
+/* 2. Vision & Mission Section */
+.vision-mission-section {
+  padding: 6rem 2rem;
+  background-color: #FAF9F6; /* Cream/off-white background */
+  box-sizing: border-box;
+}
+
+.vision-mission-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.vision-mission-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+@media (min-width: 768px) {
+  .vision-mission-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.vision-mission-block {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.vision-mission-tag {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--sage-accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+}
+
+.vision-mission-title {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  color: var(--text-charcoal);
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.vision-mission-text {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #555555;
+  margin: 0;
+}
+
+/* 3. Parallax Still Banner (Still image under scrolling page content) */
+.home-parallax-banner {
+  height: 400px;
+  background-attachment: fixed;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+}
+
+.parallax-banner-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35); /* Soft overlay for text readability */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parallax-banner-text {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  color: #ffffff;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0 1.5rem;
+  margin: 0;
+  font-weight: 400;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Adjust parallax scroll for touch devices */
+@media (max-width: 768px) {
+  .home-parallax-banner {
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-attachment: fixed !important; /* Keep background image static while page content scrolls */
+    height: 300px !important; /* Balanced height portion for mobile viewports */
+    aspect-ratio: auto !important; /* Reset aspect-ratio for fixed height alignment */
+  }
+  .parallax-banner-text {
+    font-size: 1.5rem;
+  }
+}
+
+/* 4. Products Section */
+.home-products-section {
+  padding: 6rem 2rem;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+.home-products-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.home-products-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--sage-accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.home-products-title {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  color: var(--text-charcoal);
+  margin: 0 0 3.5rem 0;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.home-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 3rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.home-product-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.home-product-card {
+  background-color: #F6F6F6;
+  border-radius: 4px;
+  height: 320px;
+  width: 320px;
+  max-width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background-color 0.3s ease;
+}
+
+.home-product-card:hover {
+  background-color: #EEEEEE;
+}
+
+.home-product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-product-info {
+  margin-top: 1.25rem;
+  text-align: left;
+  width: 100%;
+}
+
+.home-product-name {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-charcoal);
+  margin: 0 0 0.35rem 0;
+  letter-spacing: 0.02em;
+  transition: color 0.2s ease;
+}
+
+.home-product-name:hover {
+  color: var(--sage-accent);
+}
+
+.home-product-price {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: #666666;
+  margin: 0;
+}
+
+.home-soon-badge {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  background-color: var(--text-charcoal);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: 2px;
+  letter-spacing: 0.08em;
+  z-index: 10;
+}
+
+.home-new-tag {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #9C9C9C;
+  letter-spacing: 0.12em;
+  z-index: 10;
+}
+
+/* Purpose Card styling for Vision and Mission (matches About Us page) */
+.purpose-card {
+  background-color: #AAB0A2; /* Light sage green background */
+  border-radius: 24px;       /* Highly rounded corners */
+  padding: 2.5rem 2.25rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.purpose-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.card-number {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 2.5rem;
+  color: #3e4c2e; /* Dark green/bronze tone */
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+  line-height: 1;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-charcoal);
+  margin: 0 0 0.85rem 0;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+.card-desc {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #5A5A5A; /* Dark gray description text */
+  margin: 0;
+  text-align: left;
+}
+
+/* Home Featured Product Price & Action Buttons Row */
+.home-price-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.home-product-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.home-action-btn {
+  background: none;
+  border: none;
+  padding: 0.35rem;
+  color: #9C9C9C;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease-in-out;
+}
+
+.home-action-btn:hover {
+  color: var(--sage-accent);
+}

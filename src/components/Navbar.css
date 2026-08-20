@@ -1,0 +1,259 @@
+/* src/components/Navbar.css */
+
+.navbar-top-header {
+  background-color: var(--bg-primary);
+  width: 100%;
+  position: relative;
+}
+
+.navbar-bottom-sticky {
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  width: 100%;
+}
+
+.header-container {
+  width: 100%;
+  padding: 0 2rem;
+  margin: 0 auto;
+}
+
+.header-top-centered {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+
+.brand-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  text-align: center;
+}
+
+.navbar-logo-img {
+height: 45px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.navbar-brand-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--text-charcoal);
+  margin-top: 2px;
+  line-height: 1.1;
+}
+
+.brand-text-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4px;
+}
+.navbar-brand-tagline {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.35rem;
+  color: var(--sage-accent);
+  margin-top: 2px;
+  line-height: 1;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nav-links-container {
+  padding: 0.85rem 0;
+  display: none;
+  justify-content: center;
+  gap: 3rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .nav-links-container {
+    display: flex;
+  }
+}
+
+.social-icon-link, 
+.action-btn, 
+.nav-link {
+  color: var(--text-charcoal);
+  transition: color 0.2s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icon-link:hover, 
+.action-btn:hover, 
+.nav-link:hover {
+  color: var(--sage-accent);
+}
+
+.nav-link.active-nav {
+  color: var(--sage-accent);
+  font-weight: 600;
+  border-bottom: 2px solid var(--sage-accent);
+}
+
+.badge-wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.badge-count {
+  background-color: var(--text-charcoal);
+  color: var(--bg-primary);
+  font-size: 10px;
+  border-radius: 9999px;
+  height: 1rem;
+  width: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+}
+
+/* Layout for Bottom Sticky Navbar when actions are inside it */
+.bottom-nav-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.bottom-nav-spacer {
+  width: 80px; /* Balances the header-actions flex block to keep nav links centered */
+  display: none;
+}
+
+/* Hamburger toggle button */
+.hamburger-toggle-btn {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text-charcoal);
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  transition: color 0.2s ease;
+  z-index: 60;
+}
+
+.hamburger-toggle-btn:hover {
+  color: var(--sage-accent);
+}
+
+@media (min-width: 768px) {
+  .bottom-nav-spacer {
+    display: block;
+  }
+}
+
+@media (max-width: 767px) {
+  .bottom-nav-flex {
+    justify-content: space-between; /* Hamburger toggle left, cart/wishlist right */
+    padding: 0.5rem 1.5rem;
+  }
+
+  .hamburger-toggle-btn {
+    display: flex;
+  }
+
+  .nav-links-container {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%; /* Float directly below the bottom sticky bar */
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid #e5e7eb;
+    padding: 1.5rem 0;
+    gap: 1.25rem;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    z-index: 45;
+  }
+
+  .nav-links-container.mobile-open {
+    display: flex;
+    animation: slideDownMenu 0.22s ease-out;
+  }
+
+  .nav-link {
+    width: 100%;
+    text-align: center;
+    padding: 0.4rem 0;
+    font-size: 0.95rem;
+  }
+
+  .nav-link.active-nav {
+    border-bottom: none; /* No horizontal underline border on mobile */
+    color: var(--sage-accent);
+    font-weight: 600;
+  }
+}
+
+@keyframes slideDownMenu {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Bottom Sticky Navbar Social Group (Desktop aligned left) */
+.navbar-social-group {
+  display: none;
+  align-items: center;
+  gap: 1.25rem;
+  width: 90px; /* Aligns visually with header-actions on the right for centered nav links */
+  justify-content: flex-start;
+  z-index: 60;
+}
+
+@media (min-width: 768px) {
+  .navbar-social-group {
+    display: flex;
+  }
+}
+
+/* Mobile Dropdown Menu Social Icons (Visible inside menu on last line) */
+.mobile-menu-socials {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .mobile-menu-socials {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 0.75rem;
+    border-top: 1px solid #e5e7eb;
+    width: 80%;
+    justify-content: center;
+    padding-top: 1.25rem;
+  }
+}

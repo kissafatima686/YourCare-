@@ -1,0 +1,198 @@
+/* src/pages/WhyChooseUs.css */
+
+/* Why Choose Us Page Wrapper */
+.why-choose-page-wrapper {
+  background-color: #e4e8de; /* #cad5bc Sage green background from variables-------- best -#d3ddc6 */
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Split Grid Container */
+.why-choose-split-container {
+  display: flex;
+  flex-direction: column-reverse; /* Timeline text on top of image on mobile */
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2rem 2rem 0 2rem; /* Added 2rem top padding to create spacing between banner and image on mobile */
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .why-choose-split-container {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr; /* Narrower image on the right (~35%), wider text on the left (~65%) */
+    min-height: 100vh;
+    gap: 4rem; /* Generous gap between columns */
+    padding: 4rem 2rem;
+  }
+}
+
+/* Left Column: Scrollable text content */
+.why-choose-text-col {
+  padding: 3rem 0;
+}
+
+@media (min-width: 768px) {
+  .why-choose-text-col {
+    padding: 4rem 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .why-choose-text-col {
+    padding: 2rem 0;
+  }
+}
+
+/* Right Column: Sticky Image Container (narrower width) */
+.why-choose-image-col {
+  width: 100%;
+  height: 350px; /* Responsive cover height on mobile */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+   /* Rounded corners matching other cards */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+@media (min-width: 1024px) {
+  .why-choose-image-col {
+    position: sticky;
+    top: 110px; /* Offset to fit nicely below header */
+    height: calc(100vh - 150px); /* Fill the viewport height minus offset */
+  }
+}
+
+/* Header Section */
+.why-choose-header {
+  text-align: left;
+  margin-bottom: 3.5rem;
+}
+
+.why-choose-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--sage-accent);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.why-choose-title {
+  font-family: var(--font-heading);
+  font-size: 2.1rem; /* Slightly smaller header font */
+  font-weight: 700;
+  color: var(--text-charcoal);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+/* Timeline Layout */
+.timeline-container {
+  position: relative;
+  max-width: 100%;
+  padding-left: 3rem;
+}
+
+/* Vertical Timeline Line */
+.timeline-line {
+  position: absolute;
+  left: 8px;
+  top: 12px;
+  bottom: 12px;
+  width: 1px;
+  background-color: #AAB0A2; /* Milestone gold line */
+}
+
+/* Timeline Items */
+.timeline-item {
+  position: relative;
+  margin-bottom: 3.5rem;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Timeline Dot */
+.timeline-dot {
+  position: absolute;
+  left: -48px;
+  top: 8px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background-color: #AAB0A2;
+  border: 1px solid #AAB0A2;
+  box-shadow: 0 0 0 4px rgba(197, 168, 128, 0.15);
+}
+
+/* Content Stack */
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.timeline-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: #556144;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.timeline-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem; /* Slightly chotay heading titles */
+  font-weight: 700;
+  color: var(--text-charcoal);
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.01em;
+}
+
+.timeline-desc {
+  font-size: 0.88rem; /* Slightly chotay body descriptions */
+  line-height: 1.7;
+  color: var(--text-charcoal); /* Set to dark charcoal for legibility on sage green background */
+  margin: 0;
+}
+
+/* 4. Banner Header Section (matches About/Services) */
+.why-choose-hero-section {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 40vh; /* Matches About/Services banner height */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+}
+
+.why-choose-hero-content {
+  position: relative;
+  z-index: 10;
+  color: #ffffff;
+  padding: 0 1rem;
+}
+
+.why-choose-hero-title {
+  font-family: var(--font-heading);
+  font-size: 3rem; /* Matches About/Services heading size */
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.why-choose-hero-subtitle {
+  font-family: 'Great Vibes', cursive; /* Matches About/Services cursive font style */
+  font-size: 1.75rem; /* Matches About/Services subtitle size */
+  color: var(--sage-accent);
+  margin: 0;
+}

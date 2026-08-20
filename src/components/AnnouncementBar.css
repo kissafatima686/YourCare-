@@ -1,0 +1,65 @@
+/* src/components/AnnouncementBar.css */
+.announcement-bar {
+  background-color: #2F2F2F; /* Sage green theme color */
+  color: #AAB0A2; /* Dark text */
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 0.9rem;
+  z-index: 40;
+  overflow: hidden;
+  height: 38px;
+}
+
+.announcement-marquee {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+  padding-right: 50px; /* Leave space for the close button */
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
+.announcement-content {
+  display: inline-block;
+  padding-right: 12rem; /* Nice spacing gap between repeating announcements */
+}
+
+.announcement-marquee:hover .announcement-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #AAB0A2;
+  font-size: 1.25rem;
+  cursor: pointer;
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0;
+  line-height: 1;
+  z-index: 41;
+}
+
+.close-btn:hover {
+  opacity: 0.7;
+}

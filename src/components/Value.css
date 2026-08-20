@@ -1,0 +1,111 @@
+/* src/components/Value.css */
+
+/* Stats Value Strip Component (matches media_1787124808326.png) */
+.stats-strip-section {
+  background:
+    radial-gradient(
+        circle at 70% 20%,
+        #8E304E 0%,
+        transparent 35%
+    ),
+    linear-gradient(
+        135deg,
+        #18070D 0%,
+        #35101D 45%,
+        #5C1830 100%
+    );
+  color: #ffffff;
+  padding: 4.5rem 2rem;
+  text-align: center;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.stats-strip-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.stats-strip-title {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 500;
+  margin: 0 0 3.5rem 0;
+  letter-spacing: 0.02em;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* Default mobile view: single column vertical stack */
+  gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Thin vertical lines separating columns */
+@media (min-width: 768px) {
+  .stats-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 15%;
+    height: 70%;
+    width: 1px;
+    background-color: rgba(255, 255, 255, 0.25);
+  }
+}
+
+.stats-number {
+  font-family: var(--font-heading);
+  font-size: 3.5rem;
+  color: #8BA989; /* Bright sage green text matching reference */
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.stats-label {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: center;
+  max-width: 200px;
+}
+
+@media (max-width: 767px) {
+  .stats-strip-section {
+    padding: 4rem 1.5rem;
+  }
+
+  .stats-strip-title {
+    font-size: 1.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .stats-number {
+    font-size: 3rem; /* Large readable numbers now that it is a vertical stack layout */
+    margin-bottom: 0.5rem;
+  }
+
+  .stats-label {
+    font-size: 0.78rem; /* Clear readable label size */
+    max-width: 280px; /* Wrap naturally */
+    padding: 0;
+  }
+}

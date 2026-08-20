@@ -1,0 +1,163 @@
+/* src/pages/Policies.css */
+
+/* 1. Dark Header Banner Section */
+.policy-hero-banner {
+  background:
+    radial-gradient(
+        circle at 70% 20%,
+        #8E304E 0%,
+        transparent 35%
+    ),
+    linear-gradient(
+        135deg,
+        #18070D 0%,
+        #35101D 45%,
+        #5C1830 100%
+    ); /* Premium dark wine/berry gradient */
+  color: #ffffff;
+  padding: 5.5rem 2rem 8.5rem 2rem; /* Generous bottom padding to allow card overlay */
+  text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.policy-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #FAF9F6;
+  margin-bottom: 1.25rem;
+}
+
+.policy-badge-icon {
+  font-size: 0.75rem;
+  color: var(--sage-accent);
+}
+
+.policy-banner-title {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0 0 0.65rem 0;
+  color: #ffffff;
+}
+
+.policy-banner-title span {
+  color: var(--sage-accent); /* Colored accent word */
+}
+
+.policy-banner-date {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: #9C9C9C;
+  margin: 0;
+}
+
+/* 2. Content Card Section */
+.policy-page-wrapper {
+  width: 100%;
+  min-height: 50vh;
+  background-color: #FAF9F6; /* Light cream background */
+  padding: 0 2rem 6rem 2rem;
+  box-sizing: border-box;
+}
+
+.policy-container {
+  max-width: 850px;
+  margin: -5.5rem auto 0 auto; /* Overlay on top of dark header banner */
+  background-color: #ffffff;
+  border: 1px solid #EBEBEB;
+  border-radius: 8px;
+  padding: 4rem 3.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+}
+
+@media (max-width: 576px) {
+  .policy-container {
+    padding: 2.5rem 1.75rem;
+    margin: -3.5rem auto 0 auto;
+  }
+  .policy-banner-title {
+    font-size: 1.85rem;
+  }
+}
+
+.policy-content-section {
+  font-family: var(--font-sans);
+  color: #555555;
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+
+.policy-content-section h3 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--text-charcoal);
+  margin: 2.5rem 0 1rem 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid #FAF9F6;
+  padding-bottom: 0.5rem;
+}
+
+.policy-content-section p {
+  margin: 0 0 1.25rem 0;
+}
+
+.policy-content-section ul {
+  margin: 0 0 1.5rem 0;
+  padding-left: 1.5rem;
+  list-style-type: disc;
+}
+
+.policy-content-section li {
+  margin-bottom: 0.5rem;
+}
+
+/* 3. Important Notice Alert Box */
+.policy-notice-box {
+  background-color: #FFF9EE; /* Light warm yellow/orange */
+  border-left: 4px solid #E5A93C; /* Exquisite orange left border */
+  padding: 1.25rem 1.5rem;
+  border-radius: 0 6px 6px 0;
+  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-sizing: border-box;
+}
+
+.notice-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #B57F24; /* Dark orange/bronze text */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.notice-text {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: #6B6B6B;
+  line-height: 1.6;
+  margin: 0;
+}

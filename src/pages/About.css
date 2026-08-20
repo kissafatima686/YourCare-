@@ -1,0 +1,186 @@
+/* src/pages/About.css */
+
+/* About Hero Banner Section */
+.about-hero-section {
+  background-size: cover;
+  background-position: center;
+  height: 40vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #FFFFFF;
+  margin-bottom: 3rem;
+}
+
+.about-hero-content {
+  padding: 0 1rem;
+}
+
+.about-title {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 0.5rem 0;
+  letter-spacing: 0.05em;
+}
+
+.about-subtitle {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.75rem;
+  color: var(--sage-accent);
+  margin: 0;
+}
+
+/* Main Container */
+.about-main-container {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 2rem 5rem 2rem;
+}
+
+/* Story Section with Watermark */
+.about-story-grid {
+  position: relative;
+  margin-bottom: 5rem;
+  padding: 3rem 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.about-story-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  height: 420px;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.05; /* Faint, elegant watermark */
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about-story-text {
+  position: relative;
+  z-index: 1;
+  max-width: 52rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.about-brand-tag {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--sage-accent);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.about-story-heading {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-charcoal);
+  line-height: 1.3;
+  margin: 0 0 1.5rem 0;
+}
+
+@media (min-width: 768px) {
+  .about-story-heading {
+    font-size: 2.25rem;
+  }
+}
+
+.about-story-paragraphs p {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: #555555;
+  margin: 0 0 1.25rem 0;
+}
+
+.about-story-paragraphs p:last-child {
+  margin-bottom: 0;
+}
+
+/* Full-width Middle Parallax Banner */
+.about-middle-banner-wrapper {
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+  width: 100%;
+}
+
+.about-middle-banner-parallax {
+  width: 100%;
+  height: 350px; /* Balanced banner height for edge-to-edge */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Parallax effect */
+}
+
+/* Mission & Vision Section */
+.about-cards-section {
+  border-top: 1px solid #f3f4f6;
+  padding-top: 4rem;
+}
+
+.about-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .about-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Custom Card Style: Light Sand Background with Dark Text */
+.purpose-card {
+  background-color:#AAB0A2; /* Light sand color background */
+  border-radius: 24px;       /* Rounded corners */
+  padding: 2.5rem 2.25rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.purpose-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.card-number {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 2.5rem;
+  color: #3e4c2e; /* Elegant bronze/golden tone */
+  font-weight: 400;
+  margin-bottom: 0.75rem;
+  line-height: 1;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-charcoal); /* Dark Charcoal text */
+  margin: 0 0 0.85rem 0;
+  letter-spacing: 0.02em;
+}
+
+.card-desc {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #5A5A5A; /* Dark gray description text */
+  margin: 0;
+}

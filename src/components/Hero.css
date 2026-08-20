@@ -1,0 +1,81 @@
+/* src/components/Hero.css */
+.hero-parallax-section {
+  /* No gradient tint — pure image with fixed parallax scrolling */
+  background-image: url('/1st banner.png'); 
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Keeps the banner still while the page moves */
+  height: 80vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.hero-content {
+  max-width: 800px;
+  padding: 0 1rem;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5); /* Adds contrast so text pops without needing a dark overlay */
+}
+
+.hero-subtitle {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  color: var(--sage-accent);
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.hero-btn {
+  background-color: var(--sage-accent);
+  color: var(--text-charcoal);
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.hero-btn:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 767px) {
+  .hero-parallax-section {
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed; /* Keep background image static while page content scrolls */
+    height: 65vh; /* Balanced height portion for mobile viewports */
+    aspect-ratio: auto; /* Reset aspect-ratio for fixed height alignment */
+    padding: 1.5rem 1rem;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  .hero-btn {
+    padding: 0.5rem 1.5rem;
+    font-size: 0.85rem;
+  }
+}
