@@ -380,3 +380,24 @@
 .home-action-btn:hover {
   color: var(--sage-accent);
 }
+
+@media (max-width: 767px) {
+  .home-products-section {
+    padding: 3rem 1.5rem 1.5rem 1.5rem;
+  }
+  .home-products-title {
+    margin-bottom: 2rem;
+  }
+  .home-products-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .home-product-card-wrapper {
+    max-width: 100%;
+  }
+  .home-product-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}

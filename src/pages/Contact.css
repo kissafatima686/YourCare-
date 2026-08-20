@@ -287,3 +287,22 @@
   transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
+@media (max-width: 768px) {
+  .contact-hero-section {
+    margin-bottom: 2rem;
+  }
+  .contact-main-container {
+    padding-bottom: 2rem;
+  }
+  .contact-grid {
+    gap: 2.5rem;
+  }
+  .contact-intro-text {
+    margin-bottom: 1.5rem;
+  }
+  .contact-details-list {
+    margin-bottom: 2rem;
+    gap: 1.5rem;
+  }
+}

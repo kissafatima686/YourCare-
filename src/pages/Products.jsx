@@ -127,10 +127,10 @@ export default function Products({ addToCart, wishlistItems = [], toggleWishlist
       >
         <div className="products-hero-content-wrapper">
           <div className="products-hero-right-box">
-            <h1 className="hero-product-title">TEN</h1>
+            <h1 className="hero-product-title">4 in 1</h1>
             <p className="hero-product-desc">
-              Une vision minimaliste du soin. <br />
-              Des formules à dix ingrédients ou moins.
+             A multifunctional serum formulated to brighten, <br />
+            nourish, hydrate, and support healthier-looking skin. 
             </p>
           </div>
           <div className="hero-slider-indicators">
@@ -144,7 +144,7 @@ export default function Products({ addToCart, wishlistItems = [], toggleWishlist
       {/* 2. Tagline Ribbon Bar */}
       <div className="tagline-ribbon-bar">
         <p className="tagline-ribbon-text">
-          Nos produits sont : <strong>Vegan</strong>, <strong>Cruelty free</strong>, <strong>Sourcing éthique</strong>, <strong>Made in Pakistan</strong>
+          Our products are : <strong>Clinically tested</strong>, <strong>Ultra Hydrating</strong>, <strong>All skin types</strong>, <strong>Made in Pakistan</strong>
         </p>
       </div>
 
@@ -303,9 +303,9 @@ export default function Products({ addToCart, wishlistItems = [], toggleWishlist
           <div className="products-split-layout">
             {/* Left Column: LAB Brand Header and Category Switcher */}
             <div className="products-brand-col">
-              <h2 className="products-brand-title">LAB</h2>
+              <h2 className="products-brand-title">YOUR CARE</h2>
               <p className="products-brand-desc">
-                Nous avons conçu la gamme LAB, une gamme de sérums à forte concentration d'actifs pour régler des problèmes de peau ciblés.
+                We create effective skincare solutions designed to care for your skin, with thoughtfully selected ingredients and formulas made for everyday use.
               </p>
 
               {/* Category Switcher Menu */}

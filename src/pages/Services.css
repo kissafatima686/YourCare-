@@ -133,3 +133,15 @@
   color: #5A5A5A; /* Dark gray description text */
   margin: 0;
 }
+
+@media (max-width: 768px) {
+  .services-hero-section {
+    margin-bottom: 2rem;
+  }
+  .services-main-container {
+    padding-bottom: 2rem;
+  }
+  .services-intro-section {
+    margin-bottom: 2.5rem;
+  }
+}

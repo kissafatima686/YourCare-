@@ -1214,3 +1214,20 @@
   justify-content: center;
   position: relative;
 }
+
+@media (max-width: 768px) {
+  .tagline-ribbon-bar {
+    padding: 1.5rem 1rem;
+  }
+  .products-main-container {
+    padding: 2rem 1.25rem 2.5rem 1.25rem;
+  }
+  .minimalist-product-card-wrapper {
+    max-width: 100%;
+  }
+  .minimalist-product-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}

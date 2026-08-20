@@ -22,13 +22,14 @@ export default function AnnouncementBar() {
           </div>
         </div>
       </div>
+       {/* 
       <button 
         className="close-btn" 
         onClick={() => setIsVisible(false)} 
         aria-label="Close"
       >
         &times;
-      </button>
+      </button> */}
     </div>
   );
 }
