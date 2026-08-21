@@ -24,7 +24,16 @@
 
 @media (min-width: 1024px) {
   .footer-container {
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  .footer-col {
+    flex: 0 1 auto;
+  }
+  .footer-col:first-child {
+    max-width: 18rem; /* 288px */
   }
 }
 
@@ -197,5 +206,32 @@
 
   .footer-socials {
     justify-content: center;
+  }
+}
+
+/* Footer QR Code Styling */
+.footer-qr-col {
+  align-items: flex-start;
+}
+
+.footer-qr-wrapper {
+  background-color: #FFFFFF;
+  padding: 0.5rem;
+  border-radius: 8px;
+  display: inline-block;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.footer-qr-img {
+  width: 100px;
+  height: 100px;
+  display: block;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .footer-qr-col {
+    align-items: center;
   }
 }

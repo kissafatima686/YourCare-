@@ -149,7 +149,7 @@ export default function AddToCart({ cartItems, updateCartQty, removeCartItem, se
 
                 <div className="summary-box-row">
                   <span>Shipping</span>
-                  <span className="shipping-free-tag">Free</span>
+                  <span className="shipping-free-tag">calculated at checkout</span>
                 </div>
 
                 <div className="summary-box-row total-row-bold">
@@ -163,10 +163,6 @@ export default function AddToCart({ cartItems, updateCartQty, removeCartItem, se
                 >
                   Proceed to Checkout
                 </button>
-
-                <p className="estimated-delivery-label">
-                  Estimated Delivery by {getEstimatedDeliveryDate()}
-                </p>
               </div>
 
               {/* Coupon Code Input Card 

@@ -9,7 +9,7 @@ export default function Home({ addToCart, wishlistItems = [], toggleWishlist, se
   const serumProduct = {
     id: 'serum',
     title: 'Ultimate 4-in-1 Skin Revitalizing Serum',
-    price: 'Rs. 1,850',
+    price: 'Rs. 2,500',
     images: ['/toner1.png']
   };
 
@@ -110,7 +110,7 @@ export default function Home({ addToCart, wishlistItems = [], toggleWishlist, se
                   Ultimate 4-in-1 Skin Revitalizing Serum
                 </h4>
                 <div className="home-price-actions-row">
-                  <p className="home-product-price">Rs. 1,850</p>
+                  <p className="home-product-price">Rs. 2,500</p>
                   <div className="home-product-actions">
                     <button 
                       className="home-action-btn wishlist" 

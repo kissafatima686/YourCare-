@@ -168,10 +168,20 @@
 .summary-box-row {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
   font-family: var(--font-sans);
   font-size: 0.9rem;
   color: #666666;
   margin-bottom: 1.25rem;
+}
+
+.summary-box-row span:first-child {
+  flex-shrink: 0;
+}
+
+.summary-box-row span:last-child {
+  text-align: right;
 }
 
 .shipping-free-tag {
@@ -218,10 +228,22 @@
 .summary-item-line {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
   font-family: var(--font-sans);
   font-size: 0.85rem;
   color: #555555;
   margin-bottom: 0.75rem;
+}
+
+.summary-item-line span:first-child {
+  flex-shrink: 1;
+  word-break: break-word;
+}
+
+.summary-item-line span:last-child {
+  flex-shrink: 0;
+  text-align: right;
 }
 
 .return-to-cart-link {
@@ -241,4 +263,259 @@
 
 .return-to-cart-link:hover {
   color: var(--text-charcoal);
+}
+
+/* Payment Option Selection */
+.payment-options-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.payment-option-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid #EBEBEB;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #FAF9F4;
+}
+
+.payment-option-label:hover {
+  border-color: var(--sage-accent, #AAB0A2);
+}
+
+.payment-option-label.selected {
+  border-color: var(--sage-accent, #AAB0A2);
+  background-color: #F3EDE2; /* Highlight background */
+  font-weight: 600;
+}
+
+.payment-option-label input[type="radio"] {
+  accent-color: var(--sage-accent, #AAB0A2);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.payment-option-text {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text-charcoal);
+}
+
+/* Askari Bank Modal Popup */
+.bank-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  animation: bankFadeIn 0.3s ease-out forwards;
+}
+
+.bank-modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 2.5rem;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  box-sizing: border-box;
+  animation: bankScaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.bank-modal-close-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: #9C9C9C;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  line-height: 1;
+}
+
+.bank-modal-close-btn:hover {
+  color: var(--text-charcoal);
+}
+
+.bank-modal-title {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text-charcoal);
+  margin: 0 0 1.5rem 0;
+  text-align: left;
+  padding-right: 1.5rem;
+}
+
+.bank-modal-text {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #555555;
+  text-align: left;
+}
+
+.bank-details-box {
+  background-color: #FAF9F4;
+  border: 1px solid #E2DEC9;
+  border-radius: 6px;
+  padding: 1.25rem;
+  margin: 1.25rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.bank-detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.bank-detail-row strong {
+  color: var(--text-charcoal);
+  flex-shrink: 0;
+}
+
+.bank-detail-row span {
+  color: #333333;
+  word-break: break-all;
+}
+
+.bank-payment-note {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #666666;
+  margin-bottom: 1.5rem;
+}
+
+.bank-proceed-whatsapp-btn {
+  width: 100%;
+  background-color: #25d366; /* WhatsApp Green */
+  color: #ffffff;
+  border: none;
+  padding: 1rem;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.bank-proceed-whatsapp-btn:hover {
+  opacity: 0.9;
+}
+
+/* Animations */
+@keyframes bankFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bankScaleIn {
+  from {
+    transform: scale(0.95) translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Mobile responsive media query for the popup */
+@media (max-width: 576px) {
+  .summary-box-card {
+    padding: 1.25rem;
+  }
+
+  .bank-modal-card {
+    padding: 1.5rem 1.25rem;
+    border-radius: 8px;
+  }
+  
+  .bank-modal-title {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+  
+  .bank-modal-text {
+    font-size: 0.875rem;
+  }
+
+  .bank-details-box {
+    padding: 0.85rem;
+    margin: 1rem 0;
+    gap: 0.65rem;
+  }
+
+  .bank-detail-row {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 0.15rem;
+  }
+
+  .bank-detail-row strong {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #888888;
+  }
+
+  .bank-detail-row span {
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .bank-payment-note {
+    font-size: 0.8rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .bank-proceed-whatsapp-btn {
+    padding: 0.85rem;
+    font-size: 0.9rem;
+  }
+}
+
+.view-bank-details-link {
+  display: block;
+  text-align: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--sage-accent, #AAB0A2);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  margin: 0.5rem auto 0 auto;
+  transition: opacity 0.2s;
+  width: fit-content;
+}
+
+.view-bank-details-link:hover {
+  opacity: 0.8;
 }

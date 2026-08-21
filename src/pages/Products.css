@@ -439,6 +439,75 @@
   font-style: italic;
 }
 
+/* Product Strength Selector */
+.product-strength-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0 0 2.5rem 0;
+  text-align: left;
+}
+
+.strength-label {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-charcoal);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.strength-options {
+  display: flex;
+  gap: 1rem;
+}
+
+.strength-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: 8px; /* Rounded corners */
+  min-width: 75px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.active-strength {
+  border: 2.5px solid var(--sage-accent, #AAB0A2); /* Bold sage green border */
+  color: var(--text-charcoal);
+  background-color: transparent;
+  cursor: default;
+}
+
+.unavailable-strength {
+  position: relative;
+  border: 1.5px solid #d1d5db; /* Grey border */
+  color: #9ca3af;
+  cursor: not-allowed;
+  background-color: #fafafa;
+}
+
+.unavailable-strength::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 1.5px),
+    #9ca3af calc(50% - 1.5px),
+    #9ca3af calc(50% + 1.5px),
+    transparent calc(50% + 1.5px)
+  );
+  pointer-events: none;
+}
+
 /* Key benefits properties list */
 .detail-properties-section {
   margin-bottom: 2.5rem;
@@ -481,14 +550,18 @@
   line-height: 1.5;
 }
 
-/* Formulation note */
-.detail-description-section {
+/* Formulation note, Ingredients & Usage */
+.detail-description-section,
+.detail-ingredients-section,
+.detail-usage-section {
   margin-bottom: 2.5rem;
   border-top: 1px solid #EEEEEE;
   padding-top: 1.5rem;
 }
 
-.detail-description-section h4 {
+.detail-description-section h4,
+.detail-ingredients-section h4,
+.detail-usage-section h4 {
   font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 700;
@@ -498,7 +571,9 @@
   letter-spacing: 0.05em;
 }
 
-.detail-description-section p {
+.detail-description-section p,
+.detail-ingredients-section p,
+.detail-usage-section p {
   font-family: var(--font-sans);
   font-size: 0.9rem;
   line-height: 1.7;

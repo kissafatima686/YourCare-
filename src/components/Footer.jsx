@@ -52,7 +52,7 @@ export default function Footer({ setCurrentPage }) {
           </ul>
         </div>
 
-        {/* Column 3: Customer Care (Policies) */}
+        {/* Column 3: Customer Care (Policies)
         <div className="footer-col">
           <h4 className="footer-heading">Customer Care</h4>
           <ul className="footer-links">
@@ -61,7 +61,7 @@ export default function Footer({ setCurrentPage }) {
             <li><button onClick={() => handleNav('shipping')}>Shipping Policy</button></li>
             <li><button onClick={() => handleNav('returns')}>Returns & Refunds</button></li>
           </ul>
-        </div>
+        </div> */}
 
         {/* Column 4: Contact Info */}
         <div className="footer-col">
@@ -69,17 +69,25 @@ export default function Footer({ setCurrentPage }) {
           <ul className="footer-contact-list">
             <li>
               <FaMapMarkerAlt className="footer-icon" />
-              <span>Islamabad, Pakistan</span>
+              <span>NUST, H-12 Islamabad, Pakistan</span>
             </li>
             <li>
               <FaPhone className="footer-icon" />
-              <span>+92 300 0000000</span>
+              <span>03006005249</span>
             </li>
             <li>
               <FaEnvelope className="footer-icon" />
               <span>support@yourcare.pk</span>
             </li>
           </ul>
+        </div>
+
+        {/* Column 5: QR Code */}
+        <div className="footer-col footer-qr-col">
+          <h4 className="footer-heading">Scan QR Code</h4>
+          <div className="footer-qr-wrapper">
+            <img src="/qr.png" alt="Scan QR Code" className="footer-qr-img" />
+          </div>
         </div>
 
       </div>

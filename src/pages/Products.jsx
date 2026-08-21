@@ -14,16 +14,18 @@ export default function Products({ addToCart, wishlistItems = [], toggleWishlist
       id: 'serum',
       title: 'Ultimate 4-in-1 Skin Revitalizing Serum',
       category: 'Skincare / Serums',
-      price: 'Rs. 1,850',
+      price: 'Rs. 2,500',
       badge: 'BEST-SELLER',
       newBadge: true,
       images: ['/1a.png', '/2a.png'],
       benefits: [
-        'Infused with Vitamin C for radiant glow',
+        'Infused with Vitamin C for a radiant glow',
         'Anti-aging benefits',
-        'Deep hydration',
-        'Even skin tone'
+        'Provides deep hydration',
+        'Helps promote a more even skin tone'
       ],
+      ingredients: 'Sea Buckthorn Extract, Licorice Extract, Cucumber Extract, Tasmannia Extract, 3-O-Ethyl Ascorbic Acid, Arginine, Alpha-Arbutin, Kojic Acid, Ceramide, Lactic Acid, Niacinamide, and Hyaluronic Acid.',
+      usage: 'Apply 2–3 drops to clean, dry skin and gently massage until fully absorbed. Use daily, preferably in the morning and/or evening.',
       note: 'A science-backed formulation combining clinically recognized active ingredients with natural botanical extracts. Developed in collaboration with Chemistry Research Laboratories, NUST.'
     }
   };
@@ -205,6 +207,14 @@ export default function Products({ addToCart, wishlistItems = [], toggleWishlist
                 <h2 className="detail-product-title">{activeProduct.title}</h2>
                 <p className="detail-price">{activeProduct.price}</p>
                 
+                <div className="product-strength-section">
+                  <span className="strength-label">Strength:</span>
+                  <div className="strength-options">
+                    <span className="strength-box active-strength">30 mL</span>
+                    <span className="strength-box unavailable-strength" title="Unavailable / Out of Stock">50 mL</span>
+                  </div>
+                </div>
+                
                 <div className="detail-properties-section">
                   <h4>Key Benefits</h4>
                   <ul className="properties-list">
@@ -219,6 +229,20 @@ export default function Products({ addToCart, wishlistItems = [], toggleWishlist
                     })}
                   </ul>
                 </div>
+
+                {activeProduct.ingredients && (
+                  <div className="detail-ingredients-section">
+                    <h4>Active Ingredients</h4>
+                    <p>{activeProduct.ingredients}</p>
+                  </div>
+                )}
+
+                {activeProduct.usage && (
+                  <div className="detail-usage-section">
+                    <h4>Usage</h4>
+                    <p>{activeProduct.usage}</p>
+                  </div>
+                )}
 
                 <div className="detail-description-section">
                   <h4>Formulation Note</h4>
@@ -243,32 +267,6 @@ export default function Products({ addToCart, wishlistItems = [], toggleWishlist
                   >
                     Add to Cart
                   </button>
-                </div>
-              </div>
-            </div>
-
-            {/* FAQ Accordion Section */}
-            <div className="faq-section">
-              <div className="faq-container">
-                <span className="faq-subtitle">QUESTIONS</span>
-                <h3 className="faq-title">Frequently Asked Questions</h3>
-
-                <div className="faq-list">
-                  {faqs.map((faq, index) => (
-                    <div key={index} className="faq-item">
-                      <button 
-                        className="faq-question-btn"
-                        onClick={() => setOpenFaqIndex(openFaqIndex === index ? null : index)}
-                      >
-                        <span className="faq-question-text">{faq.question}</span>
-                        <span className="faq-toggle-icon">{openFaqIndex === index ? '−' : '+'}</span>
-                      </button>
-                      
-                      <div className={`faq-answer-wrapper ${openFaqIndex === index ? 'open' : ''}`}>
-                        <div className="faq-answer">{faq.answer}</div>
-                      </div>
-                    </div>
-                  ))}
                 </div>
               </div>
             </div>

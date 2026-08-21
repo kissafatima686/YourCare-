@@ -66,7 +66,7 @@ export default function Contact() {
                 </div>
                 <div className="contact-detail-text">
                   <h3>Our Location</h3>
-                  <p>Chemistry Research Laboratories, National University of Sciences and Technology (NUST), Islamabad, Pakistan</p>
+                  <p>Chemistry Research Laboratories, National University of Sciences and Technology (NUST), H-12 Islamabad, Pakistan</p>
                 </div>
               </div>
 
@@ -88,7 +88,7 @@ export default function Contact() {
                 </div>
                 <div className="contact-detail-text">
                   <h3>Phone Number</h3>
-                  <p><a href="tel:+923000000000">+92 300 0000000</a></p>
+                  <p><a href="tel:+923000000000">03006005249</a></p>
                 </div>
               </div>
 

@@ -13,6 +13,8 @@ export default function Checkout({ cartItems, _clearCart, setCurrentPage }) {
     postcode: '',
     country: 'Pakistan'
   });
+  const [paymentMethod, setPaymentMethod] = useState('bank'); // 'bank' | 'whatsapp'
+  const [showBankPopup, setShowBankPopup] = useState(false);
 
   const handleInputChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -25,9 +27,7 @@ export default function Checkout({ cartItems, _clearCart, setCurrentPage }) {
     }, 0);
   };
 
-  const handleWhatsAppCheckout = (e) => {
-    e.preventDefault();
-    
+  const triggerWhatsAppRedirect = () => {
     // Format the order items list
     let orderSummary = cartItems.map(item => `- ${item.name} (x${item.quantity || 1}) - ${item.price}`).join('\n');
     let totalAmount = `Rs. ${calculateTotal().toLocaleString()}`;
@@ -43,11 +43,12 @@ export default function Checkout({ cartItems, _clearCart, setCurrentPage }) {
       `- City: ${formData.city}\n` +
       `- Postcode: ${formData.postcode}\n` +
       `- Country: ${formData.country}\n\n` +
+      `*Payment Method:* ${paymentMethod === 'bank' ? 'Askari Bank Transfer (Receipt to be shared)' : 'Direct WhatsApp Checkout'}\n\n` +
       `*Order Items:*\n${orderSummary}\n\n` +
       `*Total to Pay:* ${totalAmount}`;
 
-    // Replace with your business WhatsApp phone number (with country code, no + or spaces, e.g., 923000000000)
-    const whatsappNumber = '923000000000'; 
+    // Replace with your business WhatsApp phone number
+    const whatsappNumber = '923006005249'; 
     const encodedMessage = encodeURIComponent(message);
     
     // Redirect to WhatsApp
@@ -58,6 +59,15 @@ export default function Checkout({ cartItems, _clearCart, setCurrentPage }) {
     setCurrentPage('home');
   };
 
+  const handleWhatsAppCheckout = (e) => {
+    e.preventDefault();
+    
+    if (paymentMethod === 'bank') {
+      setShowBankPopup(true);
+    } else {
+      triggerWhatsAppRedirect();
+    }
+  };
   return (
     <div className="checkout-page">
       <div className="checkout-container">
@@ -186,7 +196,7 @@ export default function Checkout({ cartItems, _clearCart, setCurrentPage }) {
 
                   <div className="form-row-grid" style={{ marginTop: '1.25rem' }}>
                     <div className="form-group-block">
-                      <label>Country / Region <span className="asterisk">*</span></label>
+                      <label>Country Region <span className="asterisk">*</span></label>
                       <select 
                         name="country" 
                         required 
@@ -194,13 +204,43 @@ export default function Checkout({ cartItems, _clearCart, setCurrentPage }) {
                         onChange={handleInputChange}
                       >
                         <option value="Pakistan">Pakistan</option>
-                        <option value="United Arab Emirates">United Arab Emirates</option>
-                        <option value="Saudi Arabia">Saudi Arabia</option>
                       </select>
                     </div>
                   </div>
 
                 </div>
+
+                {/* Payment Method Card 
+                <div className="checkout-section-card" style={{ marginTop: '1.5rem' }}>
+                  <h3 className="checkout-section-card-title">Payment Method</h3>
+                  <div className="payment-options-group">
+                    <label className={`payment-option-label ${paymentMethod === 'bank' ? 'selected' : ''}`}>
+                      <input 
+                        type="radio" 
+                        name="paymentMethod" 
+                        value="bank" 
+                        checked={paymentMethod === 'bank'}
+                        onChange={() => {
+                          setPaymentMethod('bank');
+                          setShowBankPopup(true);
+                        }} 
+                      />
+                      <span className="payment-option-text">Askari Bank Transfer (Click to view details)</span>
+                    </label>
+                    
+                    <label className={`payment-option-label ${paymentMethod === 'whatsapp' ? 'selected' : ''}`}>
+                      <input 
+                        type="radio" 
+                        name="paymentMethod" 
+                        value="whatsapp" 
+                        checked={paymentMethod === 'whatsapp'}
+                        onChange={() => setPaymentMethod('whatsapp')} 
+                      />
+                      <span className="payment-option-text">Send Receipt/Order Details to WhatsApp</span>
+                    </label>
+                  </div>
+                </div>*/}
+
               </div>
 
               {/* RIGHT COLUMN: ORDER SUMMARY */}
@@ -226,7 +266,7 @@ export default function Checkout({ cartItems, _clearCart, setCurrentPage }) {
 
                   <div className="summary-box-row">
                     <span>Shipping</span>
-                    <span className="shipping-free-tag">Free</span>
+                    <span className="shipping-free-tag">calculated at checkout</span>
                   </div>
 
                   <div className="summary-box-row total-row-bold">
@@ -238,7 +278,7 @@ export default function Checkout({ cartItems, _clearCart, setCurrentPage }) {
                     type="submit"
                     className="proceed-to-checkout-btn"
                   >
-                    Continue to Payment 
+                    {paymentMethod === 'bank' ? 'View Bank Details & Pay' : 'Send Order to WhatsApp'}
                   </button>
 
                   <button 
@@ -256,6 +296,58 @@ export default function Checkout({ cartItems, _clearCart, setCurrentPage }) {
         )}
 
       </div>
+
+      {/* Askari Bank Details Modal Popup */}
+      {showBankPopup && (
+        <div className="bank-modal-overlay" onClick={() => setShowBankPopup(false)}>
+          <div className="bank-modal-card" onClick={(e) => e.stopPropagation()}>
+            <button 
+              className="bank-modal-close-btn"
+              onClick={() => setShowBankPopup(false)}
+              aria-label="Close Bank Details"
+            >
+              &times;
+            </button>
+            <div className="bank-modal-body">
+              <h2 className="bank-modal-title">Askari Bank Transfer Details</h2>
+              <div className="bank-modal-text">
+                <p>Please transfer the total order amount to the bank account below:</p>
+                <div className="bank-details-box">
+                  <div className="bank-detail-row">
+                    <strong>Bank Name:</strong>
+                    <span>Askari Bank</span>
+                  </div>
+                  <div className="bank-detail-row">
+                    <strong>Account Title:</strong>
+                    <span>Your Care</span>
+                  </div>
+                  <div className="bank-detail-row">
+                    <strong>IBAN / Account No:</strong>
+                    <span>PK71ASCM0001800900014934</span>
+                  </div>
+                  <div className="bank-detail-row">
+                    <strong>Tax No (NTN):</strong>
+                    <span>3277876392399</span>
+                  </div>
+                </div>
+                <p className="bank-payment-note">
+                  <strong>Important:</strong> After making the bank transfer, please take a screenshot of your payment receipt. Then proceed below to send your receipt and order details to our WhatsApp.
+                </p>
+                <button 
+                  type="button"
+                  className="bank-proceed-whatsapp-btn"
+                  onClick={() => {
+                    setShowBankPopup(false);
+                    triggerWhatsAppRedirect();
+                  }}
+                >
+                  Proceed & Send Receipt to WhatsApp
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
